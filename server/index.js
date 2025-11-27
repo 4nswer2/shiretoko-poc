@@ -52,10 +52,10 @@ app.post('/api/generate-search-query', async (req, res) => {
     res.json({ searchQuery });
 
   } catch (error) {
-    console.error('ChatGPT API Error:', error.response?.data || error.message);
+    console.error('ChatGPT API Error:', (error.response && error.response.data) || error.message);
     res.status(500).json({
       error: 'キーワード生成に失敗しました',
-      details: error.response?.data?.error?.message || error.message
+      details: (error.response && error.response.data && error.response.data.error && error.response.data.error.message) || error.message
     });
   }
 });
@@ -104,7 +104,7 @@ app.post('/api/search-places', async (req, res) => {
     }
 
   } catch (error) {
-    console.error('Google Places API Error:', error.response?.data || error.message);
+    console.error('Google Places API Error:', (error.response && error.response.data) || error.message);
     res.status(500).json({
       error: '店舗の検索に失敗しました',
       details: error.message
@@ -143,7 +143,7 @@ app.get('/api/place-details/:placeId', async (req, res) => {
     }
 
   } catch (error) {
-    console.error('Place Details API Error:', error.response?.data || error.message);
+    console.error('Place Details API Error:', (error.response && error.response.data) || error.message);
     res.status(500).json({
       error: '店舗詳細の取得に失敗しました',
       details: error.message
