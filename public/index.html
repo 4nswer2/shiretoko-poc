@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiretoko - 商品から店舗を探す</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ヘッダー -->
+        <header class="header">
+            <div class="logo">
+                <h1>🏔️ Shiretoko</h1>
+                <p class="tagline">商品から店舗を探す</p>
+            </div>
+        </header>
+
+        <!-- 検索バー -->
+        <div class="search-container">
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="買いたい商品を入力してください（例：ハサミ、ノート、お菓子）"
+                    autocomplete="off"
+                />
+                <button id="searchButton" class="search-button">
+                    <span class="search-icon">🔍</span>
+                    <span class="search-text">検索</span>
+                </button>
+            </div>
+            <div id="searchStatus" class="search-status"></div>
+        </div>
+
+        <!-- サイドバー（検索結果リスト） -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3 id="resultsTitle">検索結果</h3>
+                <button id="closeSidebar" class="close-button">&times;</button>
+            </div>
+            <div id="resultsList" class="results-list">
+                <div class="empty-state">
+                    <p>商品名を入力して検索してください</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 地図コンテナ -->
+        <div id="map"></div>
+
+        <!-- ローディングオーバーレイ -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <p id="loadingMessage">検索中...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

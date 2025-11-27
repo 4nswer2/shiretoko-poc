@@ -1,0 +1,362 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+#app {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* ヘッダー */
+.header {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    color: #333;
+}
+
+.tagline {
+    font-size: 12px;
+    color: #666;
+    margin-top: 2px;
+}
+
+/* 検索バー */
+.search-container {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: 90%;
+    max-width: 600px;
+}
+
+.search-box {
+    display: flex;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+}
+
+#searchInput::placeholder {
+    color: #999;
+}
+
+.search-button {
+    background: #4285f4;
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.search-button:hover {
+    background: #3367d6;
+}
+
+.search-button:active {
+    background: #2b5dcc;
+}
+
+.search-icon {
+    font-size: 18px;
+}
+
+.search-status {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 4px;
+    font-size: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+.search-status.show {
+    display: block;
+}
+
+.search-status.info {
+    color: #4285f4;
+}
+
+.search-status.error {
+    color: #d93025;
+}
+
+.search-status.success {
+    color: #0f9d58;
+}
+
+/* サイドバー */
+.sidebar {
+    position: absolute;
+    top: 100px;
+    left: 20px;
+    width: 380px;
+    max-height: calc(100vh - 120px);
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-420px);
+    transition: transform 0.3s ease;
+}
+
+.sidebar.show {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.sidebar-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.close-button:hover {
+    background: #f1f1f1;
+}
+
+.results-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666;
+}
+
+.place-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.place-item:hover {
+    background: #f8f9fa;
+}
+
+.place-item.selected {
+    background: #e8f0fe;
+}
+
+.place-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.place-address {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.place-info {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: #666;
+}
+
+.place-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.place-rating.high {
+    color: #f4b400;
+}
+
+/* 地図 */
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* ローディングオーバーレイ */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.loading-overlay.show {
+    display: flex;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #4285f4;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#loadingMessage {
+    margin-top: 16px;
+    color: white;
+    font-size: 16px;
+}
+
+/* カスタム情報ウィンドウ */
+.custom-info-window {
+    max-width: 300px;
+}
+
+.info-window-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.info-window-address {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.info-window-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.info-window-status {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.info-window-status.open {
+    background: #e6f4ea;
+    color: #137333;
+}
+
+.info-window-status.closed {
+    background: #fce8e6;
+    color: #c5221f;
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+    .header {
+        top: 10px;
+        left: 10px;
+        padding: 8px 12px;
+    }
+
+    .header h1 {
+        font-size: 18px;
+    }
+
+    .search-container {
+        top: 70px;
+        width: calc(100% - 20px);
+    }
+
+    #searchInput {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .search-button {
+        padding: 12px 16px;
+    }
+
+    .search-text {
+        display: none;
+    }
+
+    .sidebar {
+        width: calc(100% - 20px);
+        max-width: 380px;
+        top: 130px;
+        left: 10px;
+    }
+}
