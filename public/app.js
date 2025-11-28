@@ -3,6 +3,7 @@ let map;
 let markers = [];
 let infoWindows = [];
 let currentLocation = { lat: 35.6812, lng: 139.7671 }; // デフォルト: 東京
+let placesData = []; // 店舗データを保存
 const API_BASE_URL = window.location.origin;
 
 // DOM要素
@@ -15,6 +16,7 @@ const resultsList = document.getElementById('resultsList');
 const resultsTitle = document.getElementById('resultsTitle');
 const loadingOverlay = document.getElementById('loadingOverlay');
 const loadingMessage = document.getElementById('loadingMessage');
+const placeDetails = document.getElementById('placeDetails');
 
 // Google Maps APIを読み込む
 async function loadGoogleMapsScript() {
@@ -205,6 +207,12 @@ function displayResults(places, productName, searchQuery) {
     // 既存のマーカーとInfoWindowをクリア
     clearMarkers();
 
+    // 詳細情報を非表示
+    hidePlaceDetails();
+
+    // 店舗データを保存
+    placesData = places;
+
     // サイドバーのタイトルを更新
     resultsTitle.textContent = `「${productName}」の検索結果`;
 
@@ -375,6 +383,12 @@ function selectPlace(index) {
         map.panTo(marker.getPosition());
         map.setZoom(16);
     }
+
+    // 詳細情報を表示
+    const place = placesData[index];
+    if (place && place.place_id) {
+        showPlaceDetails(place.place_id);
+    }
 }
 
 // すべてのInfoWindowを閉じる
@@ -410,6 +424,106 @@ function showLoading(message) {
 function hideLoading() {
     loadingOverlay.classList.remove('show');
 }
+
+// 店舗の詳細情報を表示
+async function showPlaceDetails(placeId) {
+    try {
+        // ローディング表示
+        placeDetails.innerHTML = '<div class="details-loading">詳細情報を読み込み中...</div>';
+        placeDetails.classList.add('show');
+
+        // Place Details APIから詳細情報を取得
+        const response = await fetch(`${API_BASE_URL}/api/place-details/${placeId}`);
+
+        if (!response.ok) {
+            throw new Error('詳細情報の取得に失敗しました');
+        }
+
+        const data = await response.json();
+        const place = data.place;
+
+        // 詳細情報のHTMLを作成
+        let html = '<div class="details-header">';
+        html += `<h3 class="details-title">${place.name || '店舗名不明'}</h3>`;
+        html += '<button class="details-close" onclick="hidePlaceDetails()">&times;</button>';
+        html += '</div>';
+        html += '<div class="details-content">';
+
+        // 住所
+        if (place.formatted_address) {
+            html += '<div class="details-section">';
+            html += '<div class="details-label">住所</div>';
+            html += `<div class="details-value">${place.formatted_address}</div>`;
+            html += '</div>';
+        }
+
+        // 評価
+        if (place.rating) {
+            html += '<div class="details-section">';
+            html += '<div class="details-label">評価</div>';
+            html += '<div class="details-rating">';
+            html += '<span class="stars">⭐</span>';
+            html += `<span>${place.rating}</span>`;
+            if (place.user_ratings_total) {
+                html += `<span>(${place.user_ratings_total}件のレビュー)</span>`;
+            }
+            html += '</div>';
+            html += '</div>';
+        }
+
+        // 営業時間
+        if (place.opening_hours) {
+            html += '<div class="details-section">';
+            html += '<div class="details-label">営業状況</div>';
+            const isOpen = place.opening_hours.open_now;
+            html += `<div class="details-status ${isOpen ? 'open' : 'closed'}">`;
+            html += isOpen ? '営業中' : '営業時間外';
+            html += '</div>';
+
+            if (place.opening_hours.weekday_text) {
+                html += '<div class="details-hours" style="margin-top: 8px;">';
+                place.opening_hours.weekday_text.forEach(day => {
+                    html += `<div>${day}</div>`;
+                });
+                html += '</div>';
+            }
+            html += '</div>';
+        }
+
+        // 電話番号
+        if (place.formatted_phone_number) {
+            html += '<div class="details-section">';
+            html += '<div class="details-label">電話番号</div>';
+            html += `<div class="details-value"><a href="tel:${place.formatted_phone_number}" class="details-link">${place.formatted_phone_number}</a></div>`;
+            html += '</div>';
+        }
+
+        // ウェブサイト
+        if (place.website) {
+            html += '<div class="details-section">';
+            html += '<div class="details-label">ウェブサイト</div>';
+            html += `<div class="details-value"><a href="${place.website}" target="_blank" class="details-link">${place.website}</a></div>`;
+            html += '</div>';
+        }
+
+        html += '</div>';
+
+        placeDetails.innerHTML = html;
+
+    } catch (error) {
+        console.error('Error loading place details:', error);
+        placeDetails.innerHTML = '<div class="details-error">詳細情報の読み込みに失敗しました</div>';
+    }
+}
+
+// 店舗の詳細情報を非表示
+function hidePlaceDetails() {
+    placeDetails.classList.remove('show');
+    placeDetails.innerHTML = '';
+}
+
+// グローバルに公開（HTMLのonclickから呼び出せるようにする）
+window.hidePlaceDetails = hidePlaceDetails;
 
 // アプリ起動時にAPIの状態を確認してGoogle Maps APIを読み込む
 async function initializeApp() {

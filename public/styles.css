@@ -234,6 +234,144 @@ body {
     color: #f4b400;
 }
 
+/* 店舗詳細 */
+.place-details {
+    border-top: 2px solid #e0e0e0;
+    background: #f8f9fa;
+    display: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.place-details.show {
+    display: block;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.details-header {
+    padding: 16px 20px;
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.details-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.details-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.details-close:hover {
+    background: #f1f1f1;
+}
+
+.details-content {
+    padding: 20px;
+}
+
+.details-section {
+    margin-bottom: 16px;
+}
+
+.details-section:last-child {
+    margin-bottom: 0;
+}
+
+.details-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.details-value {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+}
+
+.details-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+}
+
+.details-rating .stars {
+    color: #f4b400;
+}
+
+.details-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.details-status.open {
+    background: #e6f4ea;
+    color: #137333;
+}
+
+.details-status.closed {
+    background: #fce8e6;
+    color: #c5221f;
+}
+
+.details-hours {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.details-hours div {
+    padding: 2px 0;
+}
+
+.details-link {
+    color: #4285f4;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.details-link:hover {
+    text-decoration: underline;
+}
+
+.details-loading {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666;
+}
+
+.details-error {
+    padding: 20px;
+    text-align: center;
+    color: #d93025;
+    font-size: 14px;
+}
+
 /* 地図 */
 #map {
     width: 100%;
